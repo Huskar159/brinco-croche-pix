@@ -10,7 +10,7 @@ export const AppHeader = () => {
           className="w-12 h-12 rounded-full border-2 border-primary object-cover"
         />
         <h1 className="text-3xl font-bold text-primary">
-          Resina do Zero
+          Brinco de Crochê
         </h1>
       </div>
     </header>

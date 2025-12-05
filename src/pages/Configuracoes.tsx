@@ -20,7 +20,7 @@ const Configuracoes = () => {
           <div className="bg-card p-5 rounded-2xl shadow-md">
             <h3 className="font-bold text-card-foreground mb-2">Sobre o Curso</h3>
             <p className="text-sm text-muted-foreground">
-              Curso completo de Resina do Zero com Maria Artes. Aprenda todas as técnicas necessárias para criar peças incríveis!
+              Curso completo de Brinco de Crochê com Maria Artes. Aprenda todas as técnicas necessárias para criar peças incríveis!
             </p>
           </div>
           {/* Bloco de suporte removido conforme solicitado */}

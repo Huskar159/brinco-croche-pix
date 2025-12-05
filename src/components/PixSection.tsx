@@ -18,7 +18,7 @@ export const PixSection = () => {
         {/* Header */}
         <div className="text-center mb-6">
           <h3 className="text-lg font-bold text-foreground mb-2">
-            🎁 POR FAVOR, FAÇA O PIX E GANHE UM PRESENTE!
+            🎁 POR FAVOR, FAÇA O PIX!
           </h3>
           <p className="text-sm text-muted-foreground">
             Faça o PIX simbólico de <span className="font-semibold">R$19,90 / R$24,90</span>

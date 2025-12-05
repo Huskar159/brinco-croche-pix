@@ -27,7 +27,7 @@ export const HeroSection = () => {
 
         {/* Main Heading */}
         <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
-          Curso de Resina do Zero
+          Curso de Brinco de Crochê
         </h1>
         <div className="text-5xl md:text-6xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-8">
           com Maria Artes

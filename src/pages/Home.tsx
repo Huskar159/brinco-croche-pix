@@ -2,7 +2,6 @@ import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { MenuCard } from "@/components/MenuCard";
-import { ActivityCard } from "@/components/ActivityCard";
 import { CertificateCard } from "@/components/CertificateCard";
 import { PixSection } from "@/components/PixSection";
 import { Progress } from "@/components/ui/progress";
@@ -50,43 +49,6 @@ const Home = () => {
         </div>
       </div>
       
-      {/* Daily Activities */}
-      <div className="px-4 mb-8">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-1 h-8 bg-primary rounded-full"></div>
-          <h2 className="text-2xl font-bold text-foreground">Atividades Diárias</h2>
-        </div>
-        
-        <div className="grid grid-cols-3 gap-3">
-          <ActivityCard 
-            title="Super Quiz"
-            icon={<Trophy />}
-            color="pink"
-            locked={false}
-            to="/quiz"
-          />
-          <ActivityCard 
-            title="Missão Especial"
-            icon={<Diamond />}
-            color="blue"
-            locked={courseProgress < 100}
-            to="/missao"
-          />
-          <ActivityCard 
-            title="Aventura"
-            icon={<Rocket />}
-            color="green"
-            locked={courseProgress < 100}
-            to="/aventura"
-          />
-        </div>
-        {courseProgress < 100 && (
-          <p className="text-xs text-center text-muted-foreground mt-3">
-            ⚡ Complete as aulas para desbloquear mais atividades!
-          </p>
-        )}
-      </div>
-
       {/* Botão do grupo de WhatsApp removido conforme solicitado */}
       
       {/* PIX Section */}

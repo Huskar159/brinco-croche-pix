@@ -15,30 +15,14 @@ const Aulas = () => {
   };
   
   const lessons = [
-    {
-      number: 1,
-      title: "Como Começar Vendendo Bolsas de Resina",
-      description: "",
-      level: "Iniciante"
-    },
-    {
-      number: 2,
-      title: "Materiais que Precisa para Começar",
-      description: "",
-      level: "Iniciante"
-    },
-    {
-      number: 3,
-      title: "Fazendo uma Bolsa de Resina Básica",
-      description: "",
-      level: "Iniciante"
-    },
-    {
-      number: 4,
-      title: "Bolsa Brilhante de Resina",
-      description: "",
-      level: "Iniciante"
-    }
+    { number: 1, title: "Brinco de flores de crochê", description: "", level: "Iniciante" },
+    { number: 2, title: "Brinco de flores de crochê", description: "", level: "Iniciante" },
+    { number: 3, title: "Brinco de crochê", description: "", level: "Iniciante" },
+    { number: 4, title: "Brincos de crochê", description: "", level: "Iniciante" },
+    { number: 5, title: "Brinco de crochê", description: "", level: "Iniciante" },
+    { number: 6, title: "Brinco de crochê", description: "", level: "Iniciante" },
+    { number: 7, title: "Brinco de crochê", description: "", level: "Iniciante" },
+    { number: 8, title: "Brinco de crochê", description: "", level: "Iniciante" }
   ];
   
   const getLevelColor = (level: string) => {
@@ -98,7 +82,9 @@ const Aulas = () => {
                 title={lesson.title}
                 description={lesson.description}
                 available={true}
-                locked={!isLessonUnlocked(lesson.number)}
+                locked={false}
+                vturbId={`lesson-${lesson.number}`}
+                scriptSrc={""}
                 onComplete={updateProgress}
               />
             ))}

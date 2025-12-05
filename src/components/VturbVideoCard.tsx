@@ -9,8 +9,8 @@ interface VturbVideoCardProps {
   lessonNumber: number;
   title: string;
   description: string;
-  vturbId: string;
-  scriptSrc: string;
+  vturbId?: string;
+  scriptSrc?: string;
   available?: boolean;
   locked?: boolean;
   onComplete?: () => void;
@@ -33,20 +33,22 @@ export const VturbVideoCard = ({
 
   useEffect(() => {
     if (locked) return;
-    
+    if (!scriptSrc) return;
+    if (!vturbId) return;
+
     const scriptId = `vturb-script-${vturbId}`;
-    
+
     if (!document.getElementById(scriptId)) {
       const script = document.createElement("script");
       script.id = scriptId;
       script.src = scriptSrc;
       script.async = true;
       script.type = "text/javascript";
-      
+
       script.onload = () => {
         setScriptLoaded(true);
       };
-      
+
       document.body.appendChild(script);
     } else {
       setScriptLoaded(true);
@@ -116,15 +118,23 @@ export const VturbVideoCard = ({
           className="rounded-xl overflow-hidden bg-muted mb-4 min-h-[200px] flex items-center justify-center"
           dangerouslySetInnerHTML={{
             __html:
-              lessonNumber === 1
-                ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/NMpDNHFet18?si=L6h6_3NhXYc8xVrh" title="YouTube video player" frameborder="0" allowfullscreen></iframe>`
-                : lessonNumber === 2
-                ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/fNsdfj3uAk4?si=w8ZVlyFDMMBIJ9uD" title="YouTube video player" frameborder="0" allowfullscreen></iframe>`
-                : lessonNumber === 3
-                ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/4tVa8d3sQHY?si=ccX-yOCV4L0D2qmS" title="YouTube video player" frameborder="0" allowfullscreen></iframe>`
-                : lessonNumber === 4
-                ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/z1nYtLcM6L8?si=eBQYsoW_tkTQzXVH" title="YouTube video player" frameborder="0" allowfullscreen></iframe>`
-                : `<vturb-smartplayer id="${vturbId}" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
+                  lessonNumber === 1
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/NgdaJtZ1Sj0?si=MjW1Ofd0515AEGU2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : lessonNumber === 2
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/CeMfr8kM4HA?si=vxJ1lgeo69KS4iJR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : lessonNumber === 3
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/AQ-jxlymWBE?si=BQCRcJ1zh4QXfiFf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : lessonNumber === 4
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/QCWo3QDWc2s?si=5XrGYb3qvV7dsg4W" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : lessonNumber === 5
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/tmnx1aJTNig?si=R42GO45voz6IjrGj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : lessonNumber === 6
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/IjzdyZp1H-4?si=ibrcDKAfWdeV6fIa" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : lessonNumber === 7
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/IVRW102ZQ74?si=uudCfqe-OLl3E4w-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : lessonNumber === 8
+                    ? `<iframe width="100%" height="315" style="max-width:560px; display:block; margin:0 auto;" src="https://www.youtube.com/embed/7fTaPAqTM0k?si=Q4Xw4z3heEjT71x4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+                    : `<vturb-smartplayer id="${vturbId}" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>`
           }}
         />
         
